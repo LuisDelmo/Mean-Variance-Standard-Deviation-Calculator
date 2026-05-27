@@ -1,4 +1,8 @@
 import numpy as np
+import requests
+
+
+
 
 def calculate(x):
     size_list = len(x)
@@ -9,15 +13,8 @@ def calculate(x):
     array = np.reshape(x,(3,3))
 
     
-
-    calculations = {
-        'mean': 'mean',
-        'variance': 'var',
-        'standard deviation': 'std',
-        'max': 'max',
-        'min': 'min',
-        'sum': 'sum'
-    }
+    calculations = requests.get("http://127.0.0.1:8000/operations").json()
+    
 
     result = {}
 
